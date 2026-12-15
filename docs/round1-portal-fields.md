@@ -22,27 +22,27 @@ PakkaProof — Was That Scratch Already There?
 ## 3. Your Idea (`50–2000` chars)
 
 ```text
-THE PROBLEM
-Walk-in electronics repair shops and trade-in counters in India fight pickup disputes every day: "Your technician scratched my laptop!" vs "It came in like that!" Counter staff either skip photos or snap rushed gallery shots under harsh shop lights—then waste minutes hunting through folders only to find glare or blur hiding the exact spot.
+THE ARGUMENT
+"Your technician scratched this!" vs "It was already there!" Every day at Indian repair and trade-in counters, staff waste minutes hunting through messy, glared gallery folders—either blaming an honest customer or paying for a refund/repair they didn't cause.
 
-WHO IT'S FOR & SCOPE
-Built for any electronics repair, service, or trade-in counter (laptops, phones, cameras, appliances) using one shop-owned Android phone. To prove accuracy quickly, our initial prototype starts with laptop lids before expanding to other devices.
+THE PRODUCT: A TRUST LAYER FOR EVERY DEVICE HANDOVER
+PakkaProof turns a shop's Android phone into an honest witness. Other tools guess; PakkaProof proves what it can, and refuses to guess when it can't. V1 starts with laptop lids at electronics repair/trade-in counters before expanding to phones, cameras, rentals, courier returns, and insurance claims.
 
-HOW PAKKAPROOF WORKS (1 PHONE, 3 STEPS)
-1. Smart Drop-Off Photo: At intake, the phone camera checks for blur, heavy glare, and full framing before saving—so bad photos are caught immediately, not days later.
-2. Quick Pickup Check (Only When Needed): Clean pickups need zero extra photos. Only if someone questions a scratch at pickup, staff pull up that ticket and line up the return photo using a faint ghost outline of the drop-off shot.
-3. Tap the Scratch -> Honest AI Check: Staff tap the disputed mark. AI aligns the same spot using the device's edges/landmarks and places unedited Before and After close-ups side by side under three clear calls:
+HOW IT WORKS (1 PHONE, 3 STEPS)
+1. Guided Drop-Off Photo: Live camera checks blur, glare, and framing on-device before saving—catching bad shots immediately.
+2. Quick Pickup Check (Disputes Only): Clean pickups add zero work. Only if a mark is questioned at pickup, staff line up a second shot using a faint ghost outline of the first.
+3. Tap the Scratch -> Honest Check: Staff tap the mark. AI finds the exact same spot on both photos using device landmarks and shows unedited Before/After close-ups under three calls:
    - Already there at drop-off
    - Possible new damage — staff review needed
-   - Insufficient evidence — cannot tell (if glare or blur hides that spot, the AI refuses to guess)
+   - Insufficient evidence — cannot tell (if glare or blur hides that spot, it refuses to guess)
 
-Shop staff always make the final call; PakkaProof gives clear visual proof instead of fake certainty.
+Shop staff always make the final call; photos stay offline and private on the counter phone.
 
-WHY MOBILE & AI
-Repair counters work over the device in hand, not a desktop. Live blur/glare checks, ghost-outline framing, and on-device/hybrid AI alignment run straight from the shop's Android phone, even offline.
+MARKET & WEDGE
+India hit 15.9M PC shipments in 2025 (+10.2% YoY) and +13% YoY refurbished smartphone growth in H1 2026, where ~80-82% of counters are unorganized with no evidence tools. Free intake tier for small shops + paid plans/API for service chains, refurbishers, and rental/insurance workflows.
 
-NEXT STEP (ROUND 2)
-Validate alignment on real laptop lids with repair-counter feedback on Day 1, then ship the working Android prototype.
+NEXT (ROUND 2)
+Build the Android prototype, test with 2-3 local repair shops, and measure real time saved per dispute and nearby-scratch accuracy.
 ```
 
 ---

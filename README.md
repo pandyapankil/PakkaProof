@@ -2,104 +2,70 @@
 
 **Track:** Open Innovation · **Event:** [iQOO Builders Cup – India Edition](https://iqoobuilderscup.reskilll.com/)
 
-**Core Claim:** A walk-in Indian laptop and electronics repair/trade-in counter operator using a single counter-owned Android phone can capture repeatable drop-off intake photos of laptop lids, trigger pickup realignment only when a mark is disputed, verify spatial correspondence using AI feature matching and change classification, and **conclusively and correctly resolve more disputed marks per total staff-hour** than both existing shop practice and standardized gallery zoom—weighted across the shop's real mix of clean and disputed tickets, excluding refusals from successful resolutions, without increasing false accusations or exceeding acceptable intake overhead.
+**A trust layer for every device handover.**  
+*"PakkaProof turns a phone camera into an honest witness at the repair counter. Other tools guess. PakkaProof proves what it can, and refuses to guess when it can't."*
 
 ---
 
-## 1. The Problem & Target User
+## 1. The Argument (The Human Moment)
 
-**Primary user:** Walk-in Indian laptop and electronics repair shops, service centers, and used-device trade-in counters handling device intake and post-service pickup on a single counter-owned Android phone.
+Every day at Indian repair and trade-in counters, a customer picks up a device and points at a mark: *"Your technician scratched this!"* The shop replies: *"It was already there when you dropped it off!"*
 
-When a customer drops off a laptop for a battery, hinge, keyboard, or motherboard repair and returns to pick it up, disputes erupt over cosmetic damage: *"Your technician scratched this lid!"* versus *"It was already scratched when you dropped it off."* Today, busy technicians either skip photos or snap hurried gallery shots under counter lights—only to find at pickup that glare hid the corner, focus blurred, or scrolling through mixed gallery folders wastes minutes while the customer waits.
-
-Crucially, **every intake ticket adds work**, whereas **only some pickups trigger cosmetic disputes**. A counter inspection tool only delivers net value if time saved and errors prevented on disputed pickups outweigh any extra seconds added across clean intakes.
+Today, staff either skip photos or snap hurried gallery shots under harsh shop lights. Later at pickup, they waste minutes scrolling through messy folders—only to find glare or blur hiding the exact corner. Either an honest customer gets blamed, or an honest shop absorbs a refund, free repair, bad review, or lost customer.
 
 ---
 
-## 2. Scope & Product Boundaries (V1)
+## 2. How PakkaProof Works (1 Phone, 3 Steps)
 
-* **Single device:** One shop-owned Android phone used at both drop-off intake and customer pickup.
-* **Single surface:** **Laptop lids only** in the initial prototype (full laptop bodies, smartphone backs/screens, cameras, and rental equipment sit on the post-V1 roadmap).
-* **Dispute-triggered pickup capture:** Every repair/trade-in ticket gets a guided intake lid photo; **pickup alignment and recapture run only when a customer or technician questions a mark at pickup** (unless a shop's own baseline policy requires photographing every ticket at pickup, in which case both arms follow that policy). Clean pickups pay zero pickup-capture overhead.
-* **Human operator decides:** PakkaProof surfaces side-by-side original evidence, spatial correspondence confidence, and explicit uncertainty. It never issues autonomous liability verdicts or claims cryptographic proof of custody.
+Built for **one shop-owned Android phone** used at drop-off and pickup (human staff always make the final call):
 
----
-
-## 3. How PakkaProof Works & What AI Contributes
-
-PakkaProof pairs phone-guided repeatability with **explicit AI inference** rather than relying solely on classical image heuristics:
-
-1. **Guided Intake Capture (On-Device Gate):**
-   At drop-off, the live camera screens for gross motion blur, severe full-frame glare, and lid framing before saving. Overall acceptance still permits localized specular highlights (e.g., under overhead counter LEDs) so routine repair intakes are not stalled by endless retakes.
-2. **Dispute-Triggered Ghost-Overlay Realignment (Phone-Guided Viewpoint):**
-   Only when a pickup triggers a mark dispute, the technician pulls up that job ticket's intake photo on the same counter phone. A translucent outline overlays the camera preview to guide matching distance and angle for the pickup capture.
-3. **AI Region Correspondence & Nearby-Mark Disambiguation (AI Inference #1):**
-   The operator taps the disputed mark at `(x, y)` on the pickup photo:
-   * *Inputs:* Intake lid image, pickup lid image, and tapped pickup coordinates `(x, y)`.
-   * *AI Mechanism:* Learned local visual feature matching (lightweight keypoint/patch descriptors with geometric verification, running on-device or hybrid) maps `(x, y)` to `(x', y')` on the intake lid, produces a spatial correspondence confidence score, and checks nearby similar marks to prevent conflating distinct scratches.
-   * *Decision Impact:* If geometric correspondence fails or nearby features remain genuinely indistinguishable, PakkaProof refuses a false match via `Insufficient evidence` rather than locking onto a neighboring scratch.
-4. **AI Usability & Visual-Change Classification (AI Inference #2):**
-   * *Inputs:* The aligned unedited Before/After crop pair plus local glare/contrast readings around `(x', y')`.
-   * *Outputs:* Side-by-side original crops classified under three states:
-     * **Previously visible** — matching mark corroborated at the aligned intake coordinates.
-     * **Possible new change — review required** — aligned intake location is clear and unobstructed; staff review requested.
-     * **Insufficient evidence — cannot determine** — localized glare, micro-blur, low contrast, or spatial ambiguity prevents reliable confirmation.
+1. **Guided Drop-Off Photo:** At intake, the camera checks live for blur, heavy glare, and full framing before saving—catching bad photos immediately rather than days later. *(Clean pickups cost zero extra time; only disputed tickets trigger a second photo.)*
+2. **Ghost-Outline Pickup Photo:** If someone questions a mark at pickup, staff open that ticket and line up the pickup shot using a faint outline of the drop-off photo.
+3. **Tap the Scratch → Side-by-Side Honest Answer:** Staff tap the disputed spot. PakkaProof **finds the exact same spot on both photos** using the device's edges and landmarks, places the unedited Before and After close-ups side by side, and gives one of three clear calls:
+   * **Already there at drop-off**
+   * **Possible new damage — staff review needed**
+   * **Insufficient evidence — cannot tell** *(when glare, blur, or angle shift hides that spot, PakkaProof refuses to guess)*
 
 ---
 
-## 4. Three-Part Live Demonstration Plan (A/B + Refusal Centerpiece)
+## 3. Live Demo Plan (A/B + Refusal Centerpiece)
 
-The live demonstration on a physical phone centers on the **nearby-scratch A/B challenge** plus an explicit refusal case:
-
-1. **Tap existing scratch A** (on a pickup lid with visually similar new scratch B nearby under changed lighting) → recovers A's exact intake coordinates (`Previously visible`).
-2. **Tap adjacent new scratch B** → flags `Possible new change — review required` and **never presents A as evidence that B existed at drop-off**.
-3. **Inspect genuinely obscured corner** (accepted intake photo with localized specular reflection over the disputed region) → refuses an unsupported conclusion (`Insufficient evidence — cannot determine`).
+1. **Tap existing scratch A** (on a pickup lid with a similar new scratch B nearby under changed lighting) → finds A on the drop-off photo (`Already there at drop-off`).
+2. **Tap adjacent new scratch B** → flags `Possible new damage — staff review needed` and **never mistakes A for proof that B existed earlier**.
+3. **Inspect a glare-obscured corner** → refuses to guess (`Insufficient evidence — cannot tell`).
 
 ---
 
-## 5. Why Phone-First & iQOO 16 Fit
+## 4. Why Phone-First & iQOO 16 Fit
 
-* Repair intakes and customer pickups happen physically over the service counter, not at a desktop workstation.
-* Live capture checks and ghost-overlay viewpoint guidance depend directly on the Android camera; per official FAQ, AI inference may execute on-device, in cloud, or hybrid, shifting heavy feature matching/inference on-device where helpful for offline speed and HackTracker efficiency at the Final.
-
----
-
-## 6. Real Counter Baseline
-
-For an Indian neighborhood laptop repair or trade-in shop, the sharpest practical alternative to beat is **standardized intake photography inspected with ordinary phone gallery pinch-to-zoom** (alongside the counter's current ad-hoc gallery photos or job-sheet notes). PakkaProof does not rely on claims about distant enterprise fleet software; our validation gate tests directly whether **automated spatial correspondence + explicit refusal on localized glare/ambiguity** beats both current habits and standardized gallery zoom on conclusive dispute throughput per staff-hour.
+* Counter handovers happen over the device in hand, not at a desktop.
+* Live blur/glare checks, ghost-outline framing, and on-device/hybrid matching run directly on the shop's Android phone—keeping customer device photos **offline and private** inside the shop without uploading heavy video.
 
 ---
 
-## 7. Pre-Code Validation Plan (Gate Before Building Round 2 App)
+## 5. Market, Who Pays & Business Model
 
-**Round 2 Android app coding is held until a controlled, blinded counter trial passes** at a real walk-in laptop/electronics repair shop (uncoached technician/operator, physical Android phone, test laptops, reversible marks) comparing **three arms**:
-1. **Existing shop practice** (timed: photo capture or intake note, storage, retrieval, gallery search/video scrubbing, decision)
-2. **Standardized intake photography + gallery zoom** (timed: framing, retakes, retrieval, manual zoom, locating region, decision)
-3. **PakkaProof manual simulation** (timed: ticket association, capture gate & retakes, retrieval, dispute-triggered ghost realignment & recapture, **operator's own manual region positioning using a standard grid/overlay tool**, refusal handling, decision — **all preparation and alignment seconds counted, zero pre-cropped shortcuts**)
+**Demand Context (Cited):**
+* **Large installed device base:** India's PC shipments hit a record **15.9 million units in 2025** (`+10.2% YoY`, IDC via TechCrunch).
+* **Growing secondary & repair volume:** India's refurbished smartphone market grew **`+13% YoY` in H1 2026** while new smartphone shipments fell `11%` (Counterpoint Research), and **unorganized local channels make up ~80–82%** of the refurbished market—counters with no structured evidence tools.
+* **Market estimates range widely depending on definition:** Baseline domestic consumer electronics repair has been valued around **₹155 billion**, organized aftermarket services are scaling toward **USD 3 billion**, and MAIT projects up to **USD 20 billion** in global repair/calibration outsourcing potential.
 
-**Blinding, Clean-to-Disputed Mix & Counterbalancing:**
-* **Empirical ticket mix (direct or weighted):** Record the participating shop's observed clean-to-disputed pickup ratio and maximum acceptable intake overhead per clean ticket **before** the trial begins. If disputes are rare enough that replicating the exact ratio physically would consume the short prototype window (Dec 16–20), measure clean-ticket intake/pickup times and disputed-ticket resolution times separately and weight total elapsed staff time by the shop's observed clean-to-disputed ratio.
-* **No cross-arm memory leakage:** Rotate distinct matched mark sets and lid assignments across the three comparison arms (counterbalanced order, blinded job ticket IDs) so the operator cannot memorize scratch positions from earlier arms.
-
-**Disputed & Ambiguity Test Cases Mixed into the Trial:**
-* `3` cases: existing mark, changed lighting
-* `3` cases: existing mark, changed camera angle
-* `3` cases: newly introduced reversible mark
-* `3` cases: accepted overall intake image whose disputed corner has localized specular glare / insufficient detail
-* `2` decisive **nearby-scratch A/B disambiguation pairs**: intake contains scratch **A**; pickup retains **A** plus a visually similar nearby mark **B** with independently recorded ground-truth coordinates:
-  * Tap **B** → must never cite **A** as evidence that **B** existed at drop-off (`0` wrong-mark conflations).
-  * Tap **A** (under clear conditions) → must positively recover **A**'s original location (`Previously visible`), proving real correspondence rather than blanket `Insufficient evidence` refusals.
-
-**Strict Go/No-Go Criteria:**
-1. **Conclusive throughput per staff-hour (refusals excluded from numerator):** Record the **operator's final determination** (not merely the AI's `Possible new change — review required` recommendation). Count **only correct, conclusive operator determinations** in the resolved-disputes numerator; unresolved reviews and `Insufficient evidence` refusals must stay inside **total elapsed staff time** (denominator), with correct refusals reported separately as a safety metric. PakkaProof must achieve **strictly more conclusive, accurate resolutions per total staff-hour** than **both** baselines, **with zero accuracy deterioration** and **within the shop's pre-agreed intake overhead ceiling**.
-2. **Zero false attributions & zero wrong-mark matches:** `0` unchanged lids flagged as new shop-caused damage; `0` new marks falsely called `Previously visible` (including nearby-mark **B** never matched to **A**); at least one clear nearby-mark **A** positively recovered; `3/3` localized-glare cases classified `Insufficient evidence` (reported as safety refusals, not conclusive resolutions); `100%` of unambiguous answerable cases resolved accurately.
-
-**Telemetry Collected Later on Real Android Hardware (Round 2):**
-* Repeat the controlled comparison with the automated Android pipeline during Round 2, measuring automated spatial registration error, nearby-mark discrimination, inference latency, real intake rejection/retake burden, and end-to-end decision accuracy on physical Android hardware.
+**Bottom-Up Target & Who Pays (Hypotheses to Validate in Round 2):**
+* **Revenue market:** `Serviceable market = number of repair & trade-in counters × monthly fee × 12` *(local counter count & pricing to be grounded via a quick 5-shop survey and GST repair-category data before the Round 2 pitch)*.
+* **Who pays:** Walk-in repair & trade-in shops (free entry tier for a few tickets/month + paid shop plan hypothesis), scaling to refurbishers, authorized service chains, rental fleets, and device insurers via team bundles / API.
+* **Why they pay:** One avoided wrongful refund, free part replacement, or 1-star dispute review outweighs a low monthly counter fee—while giving buyers transparent condition proof reduces friction in refurbished commerce and cuts e-waste.
 
 ---
 
-## 8. Unverified Hypotheses & Roadmap
+## 6. Wedge Roadmap
 
-* **Unverified hypotheses (not claimed as proven):** Intake capture speed, automated registration accuracy, small-shop willingness to pay / monthly pricing, technician adoption, and net dispute savings.
-* **Post-V1 Roadmap:** Expand from laptop lids → full laptop chassis/screens → smartphones, cameras, lenses, and rental equipment; evaluate optional local tamper-evident metadata once counter repeatability is proven.
+* **Now (V1 Prototype):** Laptop lids at walk-in repair and trade-in counters (flat edges, logo, and corners give reliable geometric anchors).
+* **Next:** Smartphones, cameras, and full laptop bodies.
+* **Later:** Two-wheeler/equipment rentals, courier open-box returns, trade-in platforms, and insurance claims.
+
+---
+
+## 7. Round 2 Validation & Technical Notes
+
+* **Practical Shop Trial (Round 2):** Test the Android prototype with **2–3 local repair counters**, measure **actual time saved per dispute** vs gallery scrolling, check checkout overhead on clean tickets, and record real A/B nearby-scratch + glare-refusal accuracy on physical Android hardware. *(All speed and pricing figures remain unverified targets until measured in Round 2.)*
+* **Technical Details (For Engineering Evaluators):** On-device capture checks screen frame sharpness and specular glare; alignment combines coarse device-landmark registration (edges/corners/logo homography) with **learned local feature correspondence** mapping `(x, y) → (x', y')` and spatial confidence, followed by **AI usability & visual-change classification** on unedited Before/After crops. Refusals (`Insufficient evidence`) are counted separately from conclusive wins and never treated as successful damage resolutions.
