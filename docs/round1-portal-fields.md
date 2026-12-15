@@ -31,7 +31,7 @@ PakkaProof turns a shop's Android phone into an honest witness. Other tools gues
 HOW IT WORKS (1 PHONE, 3 STEPS)
 1. Guided Drop-Off Photo: Live camera checks blur, glare, and framing on-device before saving—catching bad shots immediately.
 2. Quick Pickup Check (Disputes Only): Clean pickups add zero work. Only if a mark is questioned at pickup, staff line up a second shot using a faint ghost outline of the first.
-3. Tap the Scratch -> Honest Check: Staff tap the mark. AI finds the exact same spot on both photos using device landmarks and shows unedited Before/After close-ups under three calls:
+3. Tap the Scratch -> Honest Check: Staff tap the mark. AI finds the exact same spot on both photos using device corners and edges and shows unedited Before/After close-ups under three calls:
    - Already there at drop-off
    - Possible new damage — staff review needed
    - Insufficient evidence — cannot tell (if glare or blur hides that spot, it refuses to guess)

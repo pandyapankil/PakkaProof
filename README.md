@@ -21,7 +21,7 @@ Built for **one shop-owned Android phone** used at drop-off and pickup (human st
 
 1. **Guided Drop-Off Photo:** At intake, the camera checks live for blur, heavy glare, and full framing before saving—catching bad photos immediately rather than days later. *(Clean pickups cost zero extra time; only disputed tickets trigger a second photo.)*
 2. **Ghost-Outline Pickup Photo:** If someone questions a mark at pickup, staff open that ticket and line up the pickup shot using a faint outline of the drop-off photo.
-3. **Tap the Scratch → Side-by-Side Honest Answer:** Staff tap the disputed spot. PakkaProof **finds the exact same spot on both photos** using the device's edges and landmarks, places the unedited Before and After close-ups side by side, and gives one of three clear calls:
+3. **Tap the Scratch → Side-by-Side Honest Answer:** Staff tap the disputed spot. PakkaProof **finds the exact same spot on both photos** using the device's edges and corners, places the unedited Before and After close-ups side by side, and gives one of three clear calls:
    * **Already there at drop-off**
    * **Possible new damage — staff review needed**
    * **Insufficient evidence — cannot tell** *(when glare, blur, or angle shift hides that spot, PakkaProof refuses to guess)*
@@ -59,7 +59,7 @@ Built for **one shop-owned Android phone** used at drop-off and pickup (human st
 
 ## 6. Wedge Roadmap
 
-* **Now (V1 Prototype):** Laptop lids at walk-in repair and trade-in counters (flat edges, logo, and corners give reliable geometric anchors).
+* **Now (V1 Prototype):** Laptop lids at walk-in repair and trade-in counters (flat surfaces with clear corners, edges, and logos make alignment reliable).
 * **Next:** Smartphones, cameras, and full laptop bodies.
 * **Later:** Two-wheeler/equipment rentals, courier open-box returns, trade-in platforms, and insurance claims.
 
@@ -68,4 +68,4 @@ Built for **one shop-owned Android phone** used at drop-off and pickup (human st
 ## 7. Round 2 Validation & Technical Notes
 
 * **Practical Shop Trial (Round 2):** Test the Android prototype with **2–3 local repair counters**, measure **actual time saved per dispute** vs gallery scrolling, check checkout overhead on clean tickets, and record real A/B nearby-scratch + glare-refusal accuracy on physical Android hardware. *(All speed and pricing figures remain unverified targets until measured in Round 2.)*
-* **Technical Details (For Engineering Evaluators):** On-device capture checks screen frame sharpness and specular glare; alignment combines coarse device-landmark registration (edges/corners/logo homography) with **learned local feature correspondence** mapping `(x, y) → (x', y')` and spatial confidence, followed by **AI usability & visual-change classification** on unedited Before/After crops. Refusals (`Insufficient evidence`) are counted separately from conclusive wins and never treated as successful damage resolutions.
+* **Technical Details (For Engineering Evaluators — One Section):** On-device capture checks screen frame sharpness and specular glare; alignment combines coarse edge/corner/logo homography with **learned local feature matching, spatial correspondence, and geometric verification** mapping `(x, y) → (x', y')` with spatial confidence, followed by **AI usability & visual-change classification** on unedited Before/After crops. Refusals (`Insufficient evidence`) are counted separately from conclusive wins and never treated as successful damage resolutions.
