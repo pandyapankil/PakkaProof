@@ -26,23 +26,23 @@ THE ARGUMENT
 "Your technician scratched this!" vs "It was already there!" Every day at Indian repair and trade-in counters, staff waste minutes hunting through messy, glared gallery folders—either blaming an honest customer or paying for a refund/repair they didn't cause.
 
 THE PRODUCT: A TRUST LAYER FOR EVERY DEVICE HANDOVER
-PakkaProof turns a shop's Android phone into an honest witness. Other tools guess; PakkaProof proves what it can, and refuses to guess when it can't. V1 starts with laptop lids at electronics repair/trade-in counters before expanding to phones, cameras, rentals, courier returns, and insurance claims.
+PakkaProof turns a shop's Android phone into an honest witness. Other tools guess; PakkaProof shows what it can, and refuses to guess when it can't. V1 starts with laptop lids at electronics repair/trade-in counters before expanding to phones, cameras, rentals, courier returns, and insurance claims.
 
 HOW IT WORKS (1 PHONE, 3 STEPS)
-1. Guided Drop-Off Photo: Live camera checks blur, glare, and framing on-device before saving—catching bad shots immediately.
-2. Quick Pickup Check (Disputes Only): Clean pickups add zero work. Only if a mark is questioned at pickup, staff line up a second shot using a faint ghost outline of the first.
-3. Tap the Scratch -> Honest Check: Staff tap the mark. AI finds the exact same spot on both photos using device corners and edges and shows unedited Before/After close-ups under three calls:
+1. Guided Drop-Off Photo: Live camera checks blur, glare, and framing on-device (adds a few seconds at intake, to be measured in Round 2).
+2. Quick Pickup Check (Disputes Only): Clean pickups add zero pickup time. Only disputed tickets trigger a second shot using a faint ghost outline of the first.
+3. Tap the Scratch -> Honest Check: Staff tap the mark. AI finds the exact same spot on both photos using device corners/edges and shows unedited Before/After close-ups under three calls:
    - Already there at drop-off
    - Possible new damage — staff review needed
    - Insufficient evidence — cannot tell (if glare or blur hides that spot, it refuses to guess)
 
-Shop staff always make the final call; photos stay offline and private on the counter phone.
+Shop staff always make the final call; photos stay offline and private on the phone (target: under 2s tap to result, to measure in Round 2).
 
 MARKET & WEDGE
-India hit 15.9M PC shipments in 2025 (+10.2% YoY) and +13% YoY refurbished smartphone growth in H1 2026, where ~80-82% of counters are unorganized with no evidence tools. Free intake tier for small shops + paid plans/API for service chains, refurbishers, and rental/insurance workflows.
+India hit 15.9M PC shipments in 2025 (+10.2% YoY) and +13% YoY refurbished smartphone growth in H1 2026 (~82% unorganized counters per Digit). Free intake tier + paid plans/API for service chains, refurbishers, and rental/insurance workflows.
 
 NEXT (ROUND 2)
-Build the Android prototype, test with 2-3 local repair shops, and measure real time saved per dispute and nearby-scratch accuracy.
+Build the Android prototype, test with 2-3 local shops, and measure real time saved and nearby-scratch accuracy.
 ```
 
 ---
