@@ -23,26 +23,26 @@ PakkaProof — Was That Scratch Already There?
 
 ```text
 THE PROBLEM
-Small Indian laptop-rental shops lose deposits and trust to return disputes ("Was this scratch already there?"). Staff shoot quick gallery photos or videos under glare, then scrub frames—often finding blur or reflections hiding the spot. Because every checkout adds time while only some returns have disputes, any tool must improve net throughput overall.
+Walk-in Indian laptop repair and trade-in shops lose money and trust to pickup disputes ("Your tech scratched my lid!" vs "It came in like that!"). Staff snap quick photos under counter glare, then scrub folders—often finding blur or reflections hiding the spot. Since every intake adds time while only some pickups are disputed, any tool must improve net staff throughput.
 
 WHO IT'S FOR & SCOPE
-For small laptop-rental operators using one shop-owned Android phone at checkout and return. V1 covers laptop lids only before expanding to full laptops, cameras, and rental gear later.
+For walk-in laptop/device repair and trade-in counters using one shop Android phone at intake and pickup. V1 covers laptop lids only before expanding to phones, cameras, and rental gear later.
 
 HOW PAKKAPROOF & AI WORK (SINGLE-PHONE WORKFLOW)
-1. Guided Checkout Gate: Live camera checks gross blur, severe glare, and framing on-device (allowing minor localized highlights so clean checkouts stay fast).
-2. Dispute-Triggered Ghost Alignment: Clean returns skip recapture; only disputed returns trigger ghost-overlay alignment on the same phone.
-3. AI Region Matching & Classification: Staff tap the disputed scratch (x, y). Learned visual feature matching maps checkout point (x', y') with spatial confidence (preventing nearby-scratch conflation), and AI classifies unedited Before/After crops:
+1. Guided Intake Gate: Live camera checks gross blur, severe glare, and framing on-device (allowing minor localized highlights so routine intakes stay fast).
+2. Dispute-Triggered Ghost Alignment: Clean pickups skip recapture; only disputed tickets trigger ghost-overlay alignment on the same counter phone.
+3. AI Region Matching & Classification: Staff tap the disputed scratch (x, y). Learned visual feature matching maps intake point (x', y') with spatial confidence (preventing nearby-scratch conflation), and AI classifies unedited Before/After crops:
    - Previously visible
    - Possible new change — review required
-   - Insufficient evidence — cannot determine (when localized glare, blur, or ambiguity blocks confirmation)
+   - Insufficient evidence — cannot determine (when glare, blur, or ambiguity blocks confirmation)
 
 The human operator always makes the final call; PakkaProof gives repeatable visual evidence, not autonomous liability verdicts.
 
 WHY PHONE-FIRST
-Counter checks happen over the device in hand. Capture gating and ghost alignment need the phone camera; AI matching runs on-device or hybrid.
+Counter intakes happen over the device in hand. Capture gating and ghost alignment need the phone camera; AI matching runs on-device or hybrid.
 
 VALIDATION FIRST
-Before coding the app, a blinded operator trial across the shop's rental mix will test whether PakkaProof conclusively resolves more disputes per staff-hour (excluding refusals) than current practice and zoom, with zero false accusations. Speed, accuracy, and pricing remain Round 2 hypotheses.
+Before coding the app, a blinded trial across a repair shop's ticket mix tests whether PakkaProof conclusively resolves more disputes per staff-hour (excluding refusals) than current habits and zoom, with zero false attributions. Speed, accuracy, and pricing remain Round 2 hypotheses.
 ```
 
 ---
@@ -60,6 +60,6 @@ Before coding the app, a blinded operator trial across the shop's rental mix wil
 
 - [ ] Confirm personal eligibility (`Indian resident aged 18+ on Dec 9, 2026`, employment/employer permissions & disclosures per Terms §§2–3) and team setup (`1–3 members`, solo or with teammates).
 - [ ] Complete portal registration (`LinkedIn profile required`) and team creation before 23:59 IST.
-- [ ] Publish **one** real `ideaUrl` (GitHub or Google Doc) and verify it opens in an **Incognito** window without sign-in.
+- [ ] Publish **one** real `ideaUrl` (`https://github.com/pandyapankil/PakkaProof` or Google Doc) and verify it opens in an **Incognito** window without sign-in.
 - [ ] Confirm `Project name` (`44` chars) and `Your idea` (`≤ 2000` chars) pass portal validation with Demo Video / Live Link left optional.
 - [ ] Confirm `"Your idea is in ✓"` badge appears in the portal before **23:59 IST** (do not rely on the 00:05 technical lock).
